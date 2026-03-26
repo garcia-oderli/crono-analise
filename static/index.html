@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crono Analise</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="logo-icon">⏱</div>
+      <div>
+        <div class="logo-title">CRONO<span>ANALISE</span></div>
+        <div class="logo-sub">ANÁLISE DE TEMPO</div>
+      </div>
+    </div>
+    <button class="btn-login" id="btnLogin">FAZER LOGIN</button>
+  </header>
+
+  <!-- PAGE: HOME -->
+  <div id="pageHome" class="page active">
+    <div class="container">
+      <h1 class="welcome-title">Bem-vindo ao CronoAnalise</h1>
+      <p class="welcome-sub">Selecione um estudo existente ou inicie um novo estudo de tempos.</p>
+
+      <div class="card-grid">
+        <button class="card card-primary" onclick="showPage('pageNewStudy')">
+          <span class="card-icon">+</span>
+          <div class="card-label">Novo Estudo</div>
+          <div class="card-desc">Criar do zero</div>
+        </button>
+        <button class="card card-secondary" onclick="loadStudies(); showPage('pageStudies')">
+          <span class="card-icon">☰</span>
+          <div class="card-label">Ver todos os estudos</div>
+          <div id="studyCount" class="card-desc">carregando...</div>
+        </button>
+      </div>
+
+      <div class="section-label">RECENTES</div>
+      <div id="recentList" class="item-list">
+        <div class="empty-msg">Carregando...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: NOVO ESTUDO -->
+  <div id="pageNewStudy" class="page">
+    <div class="container">
+      <button class="btn-back" onclick="showPage('pageHome')">← Voltar</button>
+      <h2 class="page-title">Novo Estudo</h2>
+
+      <form id="formNewStudy" class="form">
+        <label class="form-label">Título *</label>
+        <input class="form-input" id="newTitle" type="text" placeholder="Ex: Montagem linha A" required />
+
+        <label class="form-label">Descrição</label>
+        <textarea class="form-input" id="newDesc" placeholder="Detalhes do estudo..." rows="3"></textarea>
+
+        <label class="form-label">Categoria</label>
+        <input class="form-input" id="newCategory" type="text" placeholder="Ex: produção, qualidade" />
+
+        <label class="form-label">Início *</label>
+        <input class="form-input" id="newStart" type="datetime-local" required />
+
+        <label class="form-label">Fim</label>
+        <input class="form-input" id="newEnd" type="datetime-local" />
+
+        <label class="form-label">Duração (min)</label>
+        <input class="form-input" id="newDuration" type="number" placeholder="Ex: 30" />
+
+        <label class="form-label">Tags</label>
+        <input class="form-input" id="newTags" type="text" placeholder="Ex: urgente,linha1" />
+
+        <button type="submit" class="btn-primary btn-full">Criar Estudo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAGE: LISTA DE ESTUDOS -->
+  <div id="pageStudies" class="page">
+    <div class="container">
+      <button class="btn-back" onclick="showPage('pageHome')">← Voltar</button>
+      <h2 class="page-title">Todos os Estudos</h2>
+
+      <div class="filter-row">
+        <input class="form-input" id="filterCategory" type="text" placeholder="Filtrar por categoria..." />
+        <button class="btn-secondary" onclick="loadStudies()">Buscar</button>
+      </div>
+
+      <div id="studyList" class="item-list">
+        <div class="empty-msg">Carregando...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: DETALHE DO ESTUDO -->
+  <div id="pageDetail" class="page">
+    <div class="container">
+      <button class="btn-back" onclick="showPage('pageStudies')">← Voltar</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
