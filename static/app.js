@@ -132,6 +132,32 @@ async function deleteStudy(id) {
   } catch (e) { toast(e.message, true); }
 }
 
+function bars(rows, label, fmt) {
+  const max = Math.max(...rows.map((r) => r.minutes), 1);
+  return `<div class="bars">${rows.map((r) => `<div class="bar-row">
+    <div class="bar-name" title="${esc(label(r))}">${esc(label(r))}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${(100 * r.minutes) / max}%"></div></div>
+    <div class="bar-val">${fmt(r)}</div></div>`).join("")}</div>`;
+}
+
+async function loadReport() {
+  const q = new URLSearchParams();
+  if ($("repStart").value) q.set("start_date", $("repStart").value);
+  if ($("repEnd").value) q.set("end_date", $("repEnd").value);
+  try {
+    const r = await api("/reports/summary?" + q);
+    if (!r.total_entries) { $("reportContent").innerHTML = '<div class="empty-msg">Sem lançamentos no período.</div>'; return; }
+    const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+    $("reportContent").innerHTML = `<div class="kpis">
+      ${kpi(r.total_entries, "lançamentos")}${kpi(fmtDur(r.total_minutes), "tempo total")}
+      ${kpi(fmtDur(Math.round(r.avg_minutes)), "média por lançamento")}${kpi(r.no_duration, "sem duração")}</div>
+      <div class="section-label">POR CATEGORIA</div>
+      ${bars(r.by_category, (x) => x.category, (x) => `${fmtDur(x.minutes)} · ${x.pct}%`)}
+      <div class="section-label">POR DIA</div>
+      ${bars(r.by_day, (x) => new Date(x.day + "T00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }), (x) => fmtDur(x.minutes))}`;
+  } catch (e) { $("reportContent").innerHTML = `<div class="empty-msg">Erro: ${esc(e.message)}</div>`; }
+}
+
 $("formNewStudy").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const body = JSON.stringify(formPayload());

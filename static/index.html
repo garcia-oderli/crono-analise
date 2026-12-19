@@ -37,6 +37,11 @@
           <div class="card-label">Ver todos os estudos</div>
           <div id="studyCount" class="card-desc">carregando...</div>
         </button>
+        <button class="card card-secondary" onclick="loadReport(); showPage('pageReport')">
+          <span class="card-icon">▥</span>
+          <div class="card-label">Resumo</div>
+          <div class="card-desc">Horas por categoria e dia</div>
+        </button>
       </div>
 
       <div class="section-label">RECENTES</div>
@@ -93,6 +98,20 @@
       <div id="studyList" class="item-list">
         <div class="empty-msg">Carregando...</div>
       </div>
+    </div>
+  </div>
+
+  <!-- PAGE: RESUMO -->
+  <div id="pageReport" class="page">
+    <div class="container">
+      <button class="btn-back" onclick="showPage('pageHome')">← Voltar</button>
+      <h2 class="page-title">Resumo</h2>
+      <div class="filter-row">
+        <input class="form-input" id="repStart" type="date" />
+        <input class="form-input" id="repEnd" type="date" />
+        <button class="btn-secondary" onclick="loadReport()">Aplicar</button>
+      </div>
+      <div id="reportContent"></div>
     </div>
   </div>
 
