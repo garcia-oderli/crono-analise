@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -33,8 +33,8 @@ def list_items(
     if start_date:
         query = query.filter(TimeEntry.start_time >= start_date)
     if end_date:
-        query = query.filter(TimeEntry.start_time <= end_date)
-    return query.offset(skip).limit(limit).all()
+        query = query.filter(TimeEntry.start_time < end_date + timedelta(days=1))
+    return query.order_by(TimeEntry.start_time.desc()).offset(skip).limit(limit).all()
 
 
 @router.get("/{item_id}", response_model=TimeEntryResponse)
