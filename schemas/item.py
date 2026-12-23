@@ -10,6 +10,7 @@ class TimeEntryCreate(BaseModel):
     start_time: datetime
     end_time: Optional[datetime] = None
     duration_minutes: Optional[int] = None
+    standard_time_seconds: Optional[float] = None
     tags: Optional[str] = None
 
 
@@ -20,6 +21,7 @@ class TimeEntryUpdate(BaseModel):
     start_time: Optional[datetime] = None
     end_time: Optional[datetime] = None
     duration_minutes: Optional[int] = None
+    standard_time_seconds: Optional[float] = None
     tags: Optional[str] = None
 
 
@@ -33,6 +35,7 @@ class TimeEntryResponse(BaseModel):
     start_time: datetime
     end_time: Optional[datetime] = None
     duration_minutes: Optional[int] = None
+    standard_time_seconds: Optional[float] = None
     tags: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
